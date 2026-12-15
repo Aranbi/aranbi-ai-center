@@ -4,109 +4,178 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ARANBI AI BUSINESS CENTER</title>
+<title>ARANBI AI CENTER</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101827;color:#f1f5f9;font-family:Arial,sans-serif}
-header{background:#17243a;padding:24px;text-align:center;border-bottom:2px solid #3478db}
-header h1{margin:0;color:#70b5ff;font-size:25px}
-header p{color:#aabbd0}
-main{max-width:1100px;margin:25px auto;padding:15px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.card{background:#1c2b42;padding:18px;border-radius:12px;margin-bottom:15px}
-.stat{text-align:center;font-size:25px;color:#70b5ff;font-weight:bold}
-.small{font-size:13px;color:#aabbd0}
-h2{font-size:19px}
-select,input,button{padding:12px;border-radius:7px;border:1px solid #40536e;background:#253750;color:white;max-width:100%}
-button{background:#2475d1;border:0;cursor:pointer}
-button:hover{background:#398ce9}
-.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}
-.employee{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #35445a;padding:12px 0}
-.employee:last-child{border:0}
-.employee strong{display:block}
-.employee button{padding:8px;font-size:12px}
-.status{color:#8de2a8;font-size:12px}
-@media(max-width:600px){.stats{grid-template-columns:1fr}.employee{align-items:flex-start}}
+body{margin:0;background:#101827;color:#edf2f7;font-family:Arial,sans-serif}
+header{background:#17243a;padding:24px;border-bottom:1px solid #30415c}
+header h1{margin:0;color:#55d6a2;font-size:25px}
+header p{color:#aab8ca;margin-bottom:0}
+.container{max-width:1200px;margin:auto;padding:22px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat,.panel,.employee{background:#1b2940;border:1px solid #34445e;border-radius:12px;padding:17px}
+.stat strong{font-size:29px;color:#55d6a2;display:block}
+.stat span{color:#aab8ca;font-size:13px}
+h2{font-size:19px;margin-top:27px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+input,select,textarea{background:#111d30;color:white;border:1px solid #455775;border-radius:8px;padding:12px;font-size:14px}
+input,select{flex:1;min-width:180px}
+button{background:#159b73;color:white;border:0;border-radius:8px;padding:11px 15px;cursor:pointer;font-weight:bold}
+button:hover{background:#20b98a}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.employee h3{margin:0 0 7px;color:#fff;font-size:16px}
+.employee p{color:#aab8ca;font-size:13px;margin:5px 0}
+.dept{color:#55d6a2!important}
+.status{font-size:12px;color:#f4c96b!important}
+.task{margin-top:8px;background:#263851;border-radius:7px;padding:8px;font-size:12px}
+.panel{margin-top:18px}
+textarea{width:100%;min-height:75px;margin:10px 0}
+.taskrow{padding:12px 4px;border-bottom:1px solid #34445e;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.small{font-size:12px;color:#aab8ca}
+footer{text-align:center;padding:25px;color:#8fa2ba;font-size:12px}
+@media(max-width:750px){
+.stats{grid-template-columns:repeat(2,1fr)}
+.grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
-<h1>ARANBI AI BUSINESS CENTER</h1>
-<p>Нэгдсэн AI удирдлагын төв</p>
-<strong>Ерөнхий захирал: БОСС</strong>
+<h1>ARANBI AI CENTER</h1>
+<p>АРАНБИ ХХК | Хиймэл оюун ухаанд суурилсан бизнесийн төв</p>
 </header>
-<main>
+
+<main class="container">
+<h2>Удирдлагын ерөнхий самбар</h2>
 <div class="stats">
-<div class="card"><div class="stat">28</div><div class="small">AI ажилтан</div></div>
-<div class="card"><div class="stat" id="taskCount">0</div><div class="small">Нийт даалгавар</div></div>
-<div class="card"><div class="stat" id="doneCount">0</div><div class="small">Дууссан даалгавар</div></div>
+<div class="stat"><strong>28</strong><span>AI ажилтан</span></div>
+<div class="stat"><strong>7</strong><span>Үндсэн хэлтэс</span></div>
+<div class="stat"><strong id="taskCount">0</strong><span>Нийт даалгавар</span></div>
+<div class="stat"><strong id="doneCount">0</strong><span>Дууссан ажил</span></div>
 </div>
 
-<div class="card">
-<h2>Даалгавар өгөх</h2>
-<input id="task" placeholder="Даалгавраа бичнэ үү..." style="width:100%;margin-bottom:10px">
-<select id="worker" style="width:100%;margin-bottom:10px"></select>
-<button onclick="addTask()">Даалгавар өгөх</button>
-<p class="small">Энэ эхний хувилбар нь даалгаврыг бүртгэнэ. AI автоматаар ажиллах холболт дараагийн шатанд хийгдэнэ.</p>
-</div>
-
-<div class="card">
-<h2>28 AI ажилтны жагсаалт</h2>
+<h2>AI ажилтнууд</h2>
 <div class="controls">
-<select id="department" onchange="showWorkers()">
-<option value="all">Бүх хэлтэс</option>
+<input id="search" placeholder="Ажилтны нэрээр хайх...">
+<select id="department">
+<option value="">Бүх хэлтэс</option>
 <option>Удирдлага</option>
-<option>Кино үйлдвэрлэл</option>
-<option>Борлуулалт</option>
-<option>Гадаад худалдаа</option>
-<option>Санхүү, хууль</option>
-<option>Бизнес хөгжил</option>
+<option>Санхүү</option>
+<option>Хууль</option>
+<option>Борлуулалт, маркетинг</option>
+<option>Тээвэр, логистик</option>
+<option>Хөдөө аж ахуй</option>
+<option>AI кино студи</option>
 </select>
 </div>
-<div id="workers"></div>
+<div class="grid" id="employees"></div>
+
+<div class="panel">
+<h2>Даалгавар өгөх</h2>
+<label class="small">Хариуцах ажилтан</label>
+<select id="assignee" style="width:100%;margin:8px 0"></select>
+<label class="small">Даалгаврын агуулга</label>
+<textarea id="taskInput" placeholder="Гүйцэтгэх ажлаа бичнэ үү..."></textarea>
+<button onclick="addTask()">Даалгавар өгөх</button>
 </div>
 
-<div class="card">
+<div class="panel">
 <h2>Даалгаврын хяналт</h2>
-<div id="tasks"><p class="small">Одоогоор даалгавар алга.</p></div>
+<div id="tasks"><p class="small">Одоогоор даалгавар байхгүй.</p></div>
 </div>
 </main>
+
+<footer>ARANBI LLC © 2026 | ARANBI AI BUSINESS CENTER</footer>
+
 <script>
-const groups={
-"Удирдлага":["Ерөнхий туслах","Стратегийн менежер","Төслийн менежер"],
-"Кино үйлдвэрлэл":["Зохиолч","Найруулагч","Сценарист","Дүр бүтээгч","Видео бүтээгч","Дууны найруулагч","Эвлүүлэгч"],
-"Борлуулалт":["Маркетингийн менежер","Сошиал медиа менежер","Борлуулалтын менежер","Харилцагчийн үйлчилгээ","Зар сурталчилгааны менежер"],
-"Гадаад худалдаа":["Экспортын менежер","Импортын судлаач","Солонгос хэлний орчуулагч","Англи хэлний орчуулагч","Нийлүүлэгч хайгч"],
-"Санхүү, хууль":["Нягтлангийн туслах","Санхүүгийн шинжээч","Гэрээний туслах","Эрсдэлийн шинжээч"],
-"Бизнес хөгжил":["Зах зээлийн судлаач","Мал аж ахуйн зөвлөх","Тээвэр логистикийн менежер","Шинэ бизнес хөгжүүлэгч"]
-};
-const employees=Object.entries(groups).flatMap(([department,names])=>names.map(name=>({name,department})));
-let tasks=JSON.parse(localStorage.getItem("aranbiTasks")||"[]");
-const worker=document.getElementById("worker");
-employees.forEach((e,i)=>worker.add(new Option(e.name+" — "+e.department,i)));
-function showWorkers(){
-const filter=document.getElementById("department").value;
-document.getElementById("workers").innerHTML=employees.map((e,i)=>({e,i})).filter(x=>filter==="all"||x.e.department===filter).map(x=>`<div class="employee"><div><strong>${x.i+1}. ${x.e.name}</strong><span class="small">${x.e.department}</span><br><span class="status">● Бүртгэлтэй</span></div><button onclick="assign(${x.i})">Даалгавар өгөх</button></div>`).join("");
+const staff = [
+["AI-01","Ерөнхий захирал","Удирдлага"],
+["AI-02","Ерөнхий менежер","Удирдлага"],
+["AI-03","Стратеги төлөвлөгч","Удирдлага"],
+["AI-04","Төслийн менежер","Удирдлага"],
+["AI-05","Санхүүгийн захирал","Санхүү"],
+["AI-06","Ерөнхий нягтлан бодогч","Санхүү"],
+["AI-07","Төсөв хариуцсан ажилтан","Санхүү"],
+["AI-08","Санхүүгийн шинжээч","Санхүү"],
+["AI-09","Хуулийн зөвлөх","Хууль"],
+["AI-10","Гэрээ хариуцсан ажилтан","Хууль"],
+["AI-11","Эрсдэлийн шинжээч","Хууль"],
+["AI-12","Борлуулалтын захирал","Борлуулалт, маркетинг"],
+["AI-13","Маркетингийн менежер","Борлуулалт, маркетинг"],
+["AI-14","Зах зээлийн судлаач","Борлуулалт, маркетинг"],
+["AI-15","Харилцагчийн менежер","Борлуулалт, маркетинг"],
+["AI-16","Тээврийн менежер","Тээвэр, логистик"],
+["AI-17","Логистикийн зохицуулагч","Тээвэр, логистик"],
+["AI-18","Автомашин хариуцсан ажилтан","Тээвэр, логистик"],
+["AI-19","Тээврийн тооцооны ажилтан","Тээвэр, логистик"],
+["AI-20","Хөдөө аж ахуйн менежер","Хөдөө аж ахуй"],
+["AI-21","Мал аж ахуйн мэргэжилтэн","Хөдөө аж ахуй"],
+["AI-22","Тэжээлийн мэргэжилтэн","Хөдөө аж ахуй"],
+["AI-23","Хөдөө аж ахуйн судлаач","Хөдөө аж ахуй"],
+["AI-24","Кино продюсер","AI кино студи"],
+["AI-25","Кино зохиолч","AI кино студи"],
+["AI-26","Дүр бүтээх мэргэжилтэн","AI кино студи"],
+["AI-27","Видео найруулагч","AI кино студи"],
+["AI-28","Кино маркетингийн менежер","AI кино студи"]
+];
+
+let tasks = JSON.parse(localStorage.getItem("aranbiTasks") || "[]");
+
+function renderStaff(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const d=document.getElementById("department").value;
+ document.getElementById("employees").innerHTML=staff
+ .filter(s=>(s[1].toLowerCase().includes(q)||s[0].toLowerCase().includes(q))&&(!d||s[2]===d))
+ .map(s=>`
+ <div class="employee">
+ <h3>${s[0]} · ${s[1]}</h3>
+ <p class="dept">${s[2]}</p>
+ <p>Үүрэг: Даалгавар хүлээн авч, тайлан боловсруулах.</p>
+ <p class="status">Төлөв: Бүртгэлтэй</p>
+ </div>`).join("");
+ document.getElementById("assignee").innerHTML=staff.map(s=>
+ `<option value="${s[0]}">${s[0]} · ${s[1]}</option>`).join("");
 }
-function assign(i){worker.value=i;document.getElementById("task").focus();}
+
 function addTask(){
-const description=document.getElementById("task").value.trim();
-if(!description)return alert("Даалгавраа бичнэ үү.");
-tasks.push({description,employee:employees[worker.value].name,done:false});
-save();
-document.getElementById("task").value="";
+ const id=document.getElementById("assignee").value;
+ const content=document.getElementById("taskInput").value.trim();
+ if(!content){alert("Даалгаврын агуулгаа бичнэ үү.");return;}
+ const person=staff.find(s=>s[0]===id);
+ tasks.push({id:id,name:person[1],content:content,done:false});
+ save();
+ document.getElementById("taskInput").value="";
+ renderTasks();
 }
-function finish(i){tasks[i].done=true;save();}
+
 function save(){
-localStorage.setItem("aranbiTasks",JSON.stringify(tasks));
-renderTasks();
+ localStorage.setItem("aranbiTasks",JSON.stringify(tasks));
 }
+
+function finishTask(i){
+ tasks[i].done=!tasks[i].done;
+ save();
+ renderTasks();
+}
+
 function renderTasks(){
-document.getElementById("taskCount").textContent=tasks.length;
-document.getElementById("doneCount").textContent=tasks.filter(t=>t.done).length;
-document.getElementById("tasks").innerHTML=tasks.length?tasks.map((t,i)=>`<div class="employee"><div><strong>${t.employee}</strong><span class="small">${t.description}</span><br><span class="status">${t.done?"Дууссан":"Хүлээгдэж байна"}</span></div>${t.done?"":`<button onclick="finish(${i})">Дуусгах</button>`}</div>`).join(""):"<p class='small'>Одоогоор даалгавар алга.</p>";
+ document.getElementById("tasks").innerHTML=tasks.length?tasks.map((t,i)=>`
+ <div class="taskrow">
+ <div>
+ <strong>${t.id} · ${t.name}</strong>
+ <div class="small">${t.content}</div>
+ <div class="small">${t.done?"Дууссан":"Хүлээгдэж байна"}</div>
+ </div>
+ <button onclick="finishTask(${i})">${t.done?"Буцаах":"Дуусгах"}</button>
+ </div>`).join(""):"<p class='small'>Одоогоор даалгавар байхгүй.</p>";
+ document.getElementById("taskCount").textContent=tasks.length;
+ document.getElementById("doneCount").textContent=tasks.filter(t=>t.done).length;
 }
-showWorkers();
+
+document.getElementById("search").addEventListener("input",renderStaff);
+document.getElementById("department").addEventListener("change",renderStaff);
+renderStaff();
 renderTasks();
 </script>
 </body>
