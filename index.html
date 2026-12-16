@@ -40,7 +40,54 @@ footer{text-align:center;padding:25px;color:#8fa2ba;font-size:12px}
 @media(max-width:480px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
-<body>
+<body><!-- ARANBI AI TASK ROOM -->
+<div id="aiTaskRoom" style="display:none; position:fixed; inset:0; background:#071426; color:white; z-index:9999; padding:30px; overflow:auto;">
+  <button onclick="closeTaskRoom()" style="padding:10px 20px;">← Буцах</button>
+  <h2 id="taskEmployeeName">AI ажилтан</h2>
+  <p id="taskEmployeeRole">Хувийн ажлын өрөө</p>
+  <textarea id="aiTaskInput" placeholder="Даалгавраа энд бичнэ үү..." style="width:100%;height:130px;padding:12px;"></textarea>
+  <br><br>
+  <button onclick="saveAITask()" style="padding:12px 24px;">Даалгавар хадгалах</button>
+  <h3>Даалгаврын жагсаалт</h3>
+  <div id="aiTaskList"></div>
+</div>
+
+<script>
+let currentAIEmployee = "";
+
+function openTaskRoom(name, role) {
+  currentAIEmployee = name;
+  document.getElementById("taskEmployeeName").textContent = name;
+  document.getElementById("taskEmployeeRole").textContent = role;
+  document.getElementById("aiTaskRoom").style.display = "block";
+  showAITasks();
+}
+
+function closeTaskRoom() {
+  document.getElementById("aiTaskRoom").style.display = "none";
+}
+
+function saveAITask() {
+  const input = document.getElementById("aiTaskInput");
+  if (!input.value.trim()) {
+    alert("Даалгавраа бичнэ үү.");
+    return;
+  }
+  const key = "aranbi_tasks_" + currentAIEmployee;
+  const tasks = JSON.parse(localStorage.getItem(key) || "[]");
+  tasks.push({task: input.value.trim(), status: "Шинэ"});
+  localStorage.setItem(key, JSON.stringify(tasks));
+  input.value = "";
+  showAITasks();
+}
+
+function showAITasks() {
+  const key = "aranbi_tasks_" + currentAIEmployee;
+  const tasks = JSON.parse(localStorage.getItem(key) || "[]");
+  document.getElementById("aiTaskList").innerHTML =
+    tasks.map((t,i) => `<p>${i+1}. ${t.task} — ${t.status}</p>`).join("");
+}
+</script>
 <header>
 <h1>ARANBI AI CENTER</h1>
 <p>АРАНБИ ХХК | Хиймэл оюун ухаанд суурилсан бизнесийн төв</p>
