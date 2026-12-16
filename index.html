@@ -175,7 +175,7 @@ function renderStaff(){
  document.getElementById("employees").innerHTML=staff
  .filter(s=>(s[1].toLowerCase().includes(q)||s[0].toLowerCase().includes(q))&&(!d||s[2]===d))
  .map(s=>`
- <div class="employee">
+ <div class="employee" onclick="openTaskRoom('${s[1]}','${s[2]}')" style="cursor:pointer">
  <h3>${s[0]} · ${s[1]}</h3>
  <p class="dept">${s[2]}</p>
  <p>Үүрэг: Даалгавар хүлээн авч, тайлан боловсруулах.</p>
