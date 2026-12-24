@@ -96,7 +96,7 @@ function showAITasks() {
 <main class="container">
 <h2>Удирдлагын ерөнхий самбар</h2>
 <div class="stats">
-<div class="stat"><strong>28</strong><span>AI ажилтан</span></div>
+<div class="stat"><strong id="employeeCount">29</strong><span>AI ажилтан</span></div>
 <div class="stat"><strong>7</strong><span>Үндсэн хэлтэс</span></div>
 <div class="stat"><strong id="taskCount">0</strong><span>Нийт даалгавар</span></div>
 <div class="stat"><strong id="doneCount">0</strong><span>Дууссан ажил</span></div>
@@ -165,6 +165,7 @@ const staff = [
 ["AI-26","Дүр бүтээх мэргэжилтэн","AI кино студи"],
 ["AI-27","Видео найруулагч","AI кино студи"],
 ["AI-28","Кино маркетингийн менежер","AI кино студи"]
+["AI-29","AI системийн администратор","Удирдлага"]
 ];
 
 let tasks = JSON.parse(localStorage.getItem("aranbiTasks") || "[]");
