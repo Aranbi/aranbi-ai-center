@@ -146,7 +146,7 @@ function showAITasks() {
 <h2>Удирдлагын ерөнхий самбар</h2>
 <div class="stats">
 <div class="stat"><strong id="employeeCount">29</strong><span>AI ажилтан</span></div>
-<div class="stat"><strong>7</strong><span>Үндсэн хэлтэс</span></div>
+<div class="stat"><strong>8</strong><span>Үндсэн хэлтэс</span></div>
 <div class="stat"><strong id="taskCount">0</strong><span>Нийт даалгавар</span></div>
 <div class="stat"><strong id="doneCount">0</strong><span>Дууссан ажил</span></div>
 </div>
@@ -163,6 +163,7 @@ function showAITasks() {
 <option>Тээвэр, логистик</option>
 <option>Хөдөө аж ахуй</option>
 <option>AI кино студи</option>
+<option>Барилга, инженерчлэл</option>
 </select>
 </div>
 <div class="grid" id="employees"></div>
@@ -219,61 +220,85 @@ const staff = [
 
 let tasks = JSON.parse(localStorage.getItem("aranbiTasks") || "[]");
 
-function renderStaff(){
- const q=document.getElementById("search").value.toLowerCase();
- const d=document.getElementById("department").value;
- document.getElementById("employees").innerHTML=staff
- .filter(s=>(s[1].toLowerCase().includes(q)||s[0].toLowerCase().includes(q))&&(!d||s[2]===d))
- .map(s=>`
+function renderStaff() {
+ const q = document.getElementById("search").value.toLowerCase();
+ const d = document.getElementById("department").value;
+
+ document.getElementById("employees").innerHTML = staff
+ .filter(s =>
+   (s[1].toLowerCase().includes(q) || s[0].toLowerCase().includes(q)) &&
+   (!d || s[2] === d)
+ )
+ .map(s => `
  <div class="employee" onclick="openTaskRoom('${s[1]}','${s[2]}')" style="cursor:pointer">
- <h3>${s[0]} · ${s[1]}</h3>
- <p class="dept">${s[2]}</p>
- <p>Үүрэг: Даалгавар хүлээн авч, тайлан боловсруулах.</p>
- <p class="status">Төлөв: Бүртгэлтэй</p>
- </div>`).join("");
- document.getElementById("assignee").innerHTML=staff.map(s=>
- `<option value="${s[0]}">${s[0]} · ${s[1]}</option>`).join("");
-}
-
-function addTask(){
- const id=document.getElementById("assignee").value;
- const content=document.getElementById("taskInput").value.trim();
- if(!content){alert("Даалгаврын агуулгаа бичнэ үү.");return;}
- const person=staff.find(s=>s[0]===id);
- tasks.push({id:id,name:person[1],content:content,done:false});
- save();
- document.getElementById("taskInput").value="";
- renderTasks();
-}
-
-function save(){
- localStorage.setItem("aranbiTasks",JSON.stringify(tasks));
-}
-
-function finishTask(i){
- tasks[i].done=!tasks[i].done;
- save();
- renderTasks();
-}
-
-function renderTasks(){
- document.getElementById("tasks").innerHTML=tasks.length?tasks.map((t,i)=>`
- <div class="taskrow">
- <div>
- <strong>${t.id} · ${t.name}</strong>
- <div class="small">${t.content}</div>
- <div class="small">${t.done?"Дууссан":"Хүлээгдэж байна"}</div>
+   <h3>${s[0]} · ${s[1]}</h3>
+   <p class="dept">${s[2]}</p>
+   <p>Үүрэг: Даалгавар хүлээн авч, тайлан боловсруулах.</p>
+   <p class="status">Төлөв: Бүртгэлтэй</p>
  </div>
- <button onclick="finishTask(${i})">${t.done?"Буцаах":"Дуусгах"}</button>
- </div>`).join(""):"<p class='small'>Одоогоор даалгавар байхгүй.</p>";
- document.getElementById("taskCount").textContent=tasks.length;
- document.getElementById("doneCount").textContent=tasks.filter(t=>t.done).length;
+ `).join("");
+
+ document.getElementById("assignee").innerHTML = staff.map(s =>
+   `<option value="${s[0]}">${s[0]} · ${s[1]}</option>`
+ ).join("");
 }
 
-document.getElementById("search").addEventListener("input",renderStaff);
-document.getElementById("department").addEventListener("change",renderStaff);
+function addTask() {
+ const id = document.getElementById("assignee").value;
+ const content = document.getElementById("taskInput").value.trim();
+
+ if (!content) {
+   alert("Даалгаврын агуулгаа бичнэ үү.");
+   return;
+ }
+
+ const person = staff.find(s => s[0] === id);
+
+ tasks.push({
+   id: id,
+   name: person[1],
+   content: content,
+   done: false
+ });
+
+ save();
+ document.getElementById("taskInput").value = "";
+ renderTasks();
+}
+
+function save() {
+ localStorage.setItem("aranbiTasks", JSON.stringify(tasks));
+}
+
+function finishTask(i) {
+ tasks[i].done = !tasks[i].done;
+ save();
+ renderTasks();
+}
+
+function renderTasks() {
+ document.getElementById("tasks").innerHTML =
+ tasks.length ? tasks.map((t, i) => `
+ <div class="taskrow">
+   <div>
+     <strong>${t.id} · ${t.name}</strong>
+     <div class="small">${t.content}</div>
+     <div class="small">${t.done ? "Дууссан" : "Хүлээгдэж байна"}</div>
+   </div>
+   <button onclick="finishTask(${i})">
+     ${t.done ? "Буцаах" : "Дуусгах"}
+   </button>
+ </div>
+ `).join("") : "<p class='small'>Одоогоор даалгавар байхгүй.</p>";
+
+ document.getElementById("taskCount").textContent = tasks.length;
+ document.getElementById("doneCount").textContent =
+   tasks.filter(t => t.done).length;
+}
+
+document.getElementById("search").addEventListener("input", renderStaff);
+document.getElementById("department").addEventListener("change", renderStaff);
+
 renderStaff();
 renderTasks();
 </script>
-</body>
-</html>
